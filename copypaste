@@ -1,3 +1,47 @@
+ALTER TABLE LanguageResource
+ADD ResourceType VARCHAR(20) NOT NULL DEFAULT 'Label';
+
+INSERT INTO LanguageResource
+(LanguageId, DataTag, LanguageResourceText, ResourceType, IsActive)
+VALUES
+(1, 'Submit', 'Submit', 'Button', 1),
+(2, 'Submit', 'Soumettre', 'Button', 1),
+(3, 'Submit', 'Enviar', 'Button', 1);
+
+INSERT INTO LanguageResource
+(LanguageId, DataTag, LanguageResourceText, ResourceType, IsActive)
+VALUES
+(1, 'Cancel', 'Cancel', 'Button', 1),
+(2, 'Cancel', 'Annuler', 'Button', 1),
+(3, 'Cancel', 'Cancelar', 'Button', 1);
+
+ALTER TABLE MRFLanguageResource
+ADD ResourceType VARCHAR(20) NOT NULL DEFAULT 'Label',
+    DataTag VARCHAR(100) NULL;
+
+INSERT INTO MRFLanguageResource
+(ProjectId, LanguageResourceId, ResourceType, DataTag)
+SELECT
+    112,
+    lr.Id,
+    'Button',
+    lr.DataTag
+FROM LanguageResource lr
+WHERE lr.DataTag IN ('Submit', 'Cancel')
+  AND lr.LanguageId IN (1,2,3);
+
+SELECT
+    mrflr.DataTag,
+    lr.LanguageResourceText
+FROM MRFLanguageResource mrflr
+JOIN LanguageResource lr
+    ON mrflr.LanguageResourceId = lr.Id
+WHERE mrflr.ProjectId = @ProjectId
+  AND lr.LanguageId = @LanguageId
+  AND mrflr.ResourceType = 'Button'
+  AND lr.IsActive = 1;
+
+---------------------------------------------------------------------------------------------------------------------------
 
 using Npgsql;
 using System.Data;
