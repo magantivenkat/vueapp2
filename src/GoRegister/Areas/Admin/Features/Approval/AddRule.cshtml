@@ -1,0 +1,516 @@
+﻿@using GoRegister.ApplicationCore.Domain.Approval
+@model GoRegister.ApplicationCore.Domain.Approval.ApprovalRuleModel
+<style>
+    .query-builder .rules-group-container {
+        background-color: #fff;
+        border: 1px solid #ccc;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        margin-bottom: 20px;
+    }
+
+    .selector-for-some-widget {
+        box-sizing: content-box;
+    }
+
+    .query-builder .rule-container .rule-operator-container {
+        margin: 0;
+    }
+
+    .rule-container .rule-value-container {
+        display: inline-flex !important;
+        margin: 0 !important;
+    }
+
+    .rule-filter-container {
+        margin-bottom: 1rem;
+    }
+
+    .form-select {
+        display: block;
+        width: 100%;
+        height: calc(1.5em + .75rem + 2px);
+        padding: .375rem .75rem;
+        font-size: 1rem;
+        font-weight: 400;
+        line-height: 1.5;
+        color: #495057;
+        background-color: #fff;
+        background-clip: padding-box;
+        border: 1px solid #ced4da;
+        border-radius: .25rem;
+        transition: border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+    }
+
+        .form-select:focus-visible {
+            border-color: #80bdff;
+            outline: 0;
+            box-shadow: 0 0 0 .1rem rgba(0,123,255,.25);
+        }
+
+    .float-end {
+        float: right;
+    }
+
+    .input-dollar-symbol {
+        margin: 4px;
+        margin-right: 0px;
+        margin-top: 0px;
+        padding: 7px;
+        padding-left: 10px;
+        padding-right: 10px;
+        background-color: #cfcfcf;
+        border: 1px solid #d1d3e2;
+        border-top-left-radius: 0.35rem;
+        border-bottom-left-radius: 0.35rem;
+        color: #000;
+    }
+
+    .form-control.input-dollar {
+        border-top-left-radius: 0;
+        border-bottom-left-radius: 0;
+    }
+</style>
+@using (Html.BeginForm())
+{
+    <div class="card">
+        <div class="card-header">
+            <h3>
+                Rules
+            </h3>
+        </div>
+        <div class="card-body">
+            <div class="row" style="padding-bottom:25px;padding-left:15px">
+                @if (@ViewBag.filterJson != "0")
+                {
+                    <input type="radio" id="rbAprvlRule" name="ruleset" value="1" checked />
+                }
+                else
+                {
+                    <input type="radio" id="rbAprvlRule" name="ruleset" value="1"  />
+                }
+                
+                <label style="padding-top:5px;padding-right:50px;padding-left:5px" for="rbAprvlRule">With Approval Rule</label>
+                @if (@ViewBag.filterJson == "0")
+                {
+                    <input type="radio" id="rbNoAprvlRule" name="ruleset" value="0" checked />
+                }
+                else
+                {
+                    <input type="radio" id="rbNoAprvlRule" name="ruleset" value="0" />
+                }
+               
+                <label style="padding-top:5px;padding-left:5px" for="rbNoAprvlRule">Without Approval Rule</label>
+            </div>
+            <div class="row" style="padding-bottom:25px">
+                <div class="col-md-4">
+                    <label asp-for="@Model.ApprovalFieldId" class="form-label mb-0 me-3 fw-bold">Approver</label>
+                    <select asp-for="@Model.ApprovalFieldId" class="form-control" title="select" id="approverId">
+                        <option disabled selected value="">Select Approver</option>
+                        @if (ViewBag.ApproverList != null)
+                        {
+                            foreach (var a in ViewBag.ApproverList)
+                            {
+                                <option value="@a.Id">@a.Name</option>
+                            }
+                        }
+                    </select>
+                    @Html.ValidationMessageFor(Model => Model.ApprovalFieldId, "", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="row" style="padding-bottom:25px">
+                <div class="col-md-10">
+                    <label asp-for="@Model.ApproverEmailIds" class="form-label mb-0 me-3 fw-bold">Approver Emails</label>
+                    <input type="email" readonly multiple style="width:100%" class="form-control" id="txtemails" asp-for="@Model.ApproverEmailIds" pattern="^([\w+-.%]+@@[\w-.]+\.[A-Za-z]{2,4},*[\W]*)+$" value="" title="Enter multiple emails with commas (,)" />
+                    @Html.ValidationMessageFor(Model => Model.ApproverEmailIds, "", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-10">
+                    <div id="setRule">
+                        @if (@ViewBag.filterJson != "0")
+                        {
+                            <label a class="form-label mb-0 me-3 fw-bold">Approving Conditions</label>
+                            <div id="builder-basic" class="query-builder">
+                                <div id="builder-basic_group_1" class="rules-group-container">
+                                    <div class="rules-group-header">
+                                        <div class="btn-group float-end group-actions">
+                                            <button type="button" class="btn btn-sm btn-primary" data-add="rule">
+                                                <i class="bi-plus-lg"></i> Add rule
+                                            </button>
+
+                                            <button type="button" class="btn btn-sm btn-info" data-add="group">
+                                                <i class="bi-plus-circle-fill"></i> Add group
+                                            </button>
+                                        </div>
+                                        <div class="btn-group group-conditions">
+
+                                            <label class="btn btn-sm btn-primary active disabled">
+                                                <input type="radio" name="builder-basic_group_0_cond" value="AND" disabled=""> AND
+                                            </label>
+
+
+                                            <label class="btn btn-sm btn-primary disabled">
+                                                <input type="radio" name="builder-basic_group_0_cond" value="OR" disabled=""> OR
+                                            </label>
+
+                                        </div>
+
+                                        <div class="error-container"><i class="bi-exclamation-triangle"></i></div>
+
+                                    </div>
+                                    <div class="rules-group-body">
+                                        <div class="rules-list">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row" >
+                                <div class="col-md-12">
+                                    @*   @Html.ValidationMessageFor(Model => Model.ApprovalRuleDetails,"", new { @class = "text-danger" }) *@
+                                    <textarea id="outputdisplay" style="width: 100%;resize: none;" readonly class="border p-3 bg-light">
+                                        @{
+                                            if (Model != null)
+                                                if (Model.ApprovalRuleDetails != null)
+                                                                                                @Model.ApprovalRuleDetails
+                                        }
+                                            </textarea>
+                                </div>
+                            </div>
+                        }
+                        else
+                        {
+                            <label class="text-danger" id="lblerror" hidden style="font-size:larger; font-weight:700">Please enable approval for atleast one field!</label>
+
+                        }
+                      
+                    </div>
+                    <div class="row" style="padding-top: 20px;">
+                        <div class="col-md-10">
+                            @if (@ViewBag.filterJson != "0")
+                            {
+                                <a id="btn-reset" class="btn btn-primary"> Reset </a>
+                                <a id="btn-create" class="btn btn-primary"> Create Rule </a>
+                            }
+                            <input type="submit" id="btn-save" name="save" value="Save" class="btn btn-primary" />
+                            <input id="output" type="hidden" class="border p-3 bg-light" value="" asp-for="@Model.ApprovalRuleDetails" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-header">
+            <h3>
+            </h3>
+        </div>
+        <div class="card-body">
+            <table class="table table-hover table-bordered">
+                <thead class="table-dark">
+                    <tr>
+                        <td style="width:20%">Approver(s)</td>
+                        <td style="width:70%">Approving Condition(s)</td>
+                        <td style="width:10%">Action</td>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (ApprovalRuleModel dt in ViewBag.ApprovalDetails)
+                    {
+                        <tr>
+                            <td style="width:20%">
+                                @dt.Approver
+                            </td>
+                            <td style="width:70%">
+                                @dt.ApprovalRuleDisplay
+                            </td>
+                            <td style="width:10%">
+                                <button type="submit" id="delete" name="delete" class="btn btn-outline-primary" value="@dt.Id">Deactivate</button>
+                                <input type="hidden" name="deleteid" value="@dt.Id" />
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+
+}
+
+@section scripts {
+    <script src="/assets/vendor/bootstrap/dist/js/bootstrap-datepicker.js" asp-append-version="true"></script>
+    <script src="/assets/moment/moment.js" asp-append-version="true"></script>
+    <script src="/assets/jqueryvalidation/jquery.validate.js" asp-append-version="true"></script>
+    <script>
+
+        var rules_basic = @Html.Raw(ViewBag.rules)
+            $('#builder-widgets').on('afterUpdateRuleValue.queryBuilder', function (e, rule) {
+                if (rule.filter.plugin === 'datepicker') {
+                    rule.$el.find('.rule-value-container input').datepicker('update');
+                }
+            });
+        $(document).ready(function () {
+            var toastMessage = @Html.Raw(Json.Serialize(TempData["ToastMessage"]));
+            var toastType = @Html.Raw(Json.Serialize(TempData["ToastType"]));
+            if (toastMessage) {
+                if (toastType == "error") {
+                    toastr.error(toastMessage, 'error', {
+                        "positionClass": "toast-top-right",
+                        "closeButton": true
+                    });
+       
+                }else if(toastType == "info") {
+                    toastr.info(toastMessage, 'info', {
+                        "positionClass": "toast-top-right",
+                        "closeButton": true
+                    });
+                } else if (toastType == "success") {
+                    toastr.success(toastMessage, 'success', {
+                        "positionClass": "toast-top-right",
+                        "closeButton": true
+                    });
+                } else if (toastType == "warning") {
+                    toastr.warning(toastMessage, 'warning', {
+                        "positionClass": "toast-top-right",
+                        "closeButton": true
+                    });
+                }              
+            }
+            var myFilters = @Html.Raw(ViewBag.filterJson);
+            if (myFilters == 0) { 
+                myFilters = null;
+                $('#setRule').hide();
+                $('#btn-create').hide();
+                $('#btn-reset').hide();
+            }
+            var builder = $('#builder-basic').queryBuilder({
+                filters: myFilters,
+                rules: rules_basic
+            });
+            //plugin
+            setInterval(function () {
+                if ($('.btn-group .btn-success').length > 0) {
+                    $('.btn-group .btn-success').each(function () {
+                        var group = $(this);
+                        group.removeClass('btn-success').addClass('btn-primary');
+                        group.next().removeClass('btn-success').addClass('btn-info');
+                    });
+                }
+            }, 500);
+            $(document).on('change', '.rule-filter-container select', function (e) {
+                // var selectedFilter = e.target.value;
+                // if (selectedFilter === 'Budget' || selectedFilter === 'Amount') {
+                //     console.log('Budget filter selected!');
+                //     //Find the input field for the value and append a $ symbol after it, if not already present
+                //     var $input = $(this).closest('.rule-container').find('.rule-value-container input');
+                //     $input.addClass('input-dollar');
+                //     if ($input.length && $input.next('.input-dollar-symbol').length === 0) {
+                //         $input.before('<span class="input-dollar-symbol">$</span>');
+                //     }
+                // } else {
+                //     var $input = $(this).closest('.rule-container').find('.rule-value-container input');
+                //     $input.removeClass('input-dollar');
+                //     $input.next('.input-dollar-symbol').remove();
+                // }
+            });
+           
+        });
+        $('input[name="ruleset"]').change(function () {
+            var selectedValue = $(this).val();
+            //alert(selectedValue);
+            if (selectedValue == 1) {
+                $('#setRule').show();
+                $('#btn-create').show();
+                $('#btn-reset').show();
+                var fil=@Html.Raw(ViewBag.filterJson);
+                if(fil==0)
+                {
+                    $('#btn-save').prop('disabled', true);
+                    $('#lblerror').prop('hidden', false);
+                }else{
+                    $('#btn-save').prop('disabled', false);
+                }
+
+            } else {
+                $('#setRule').hide();
+                $('#btn-create').hide();
+                $('#btn-reset').hide();
+                $('#btn-save').prop('disabled', false);
+            }
+        });
+        $('#btn-get').click(function () {
+            var result = $('#builder-basic').queryBuilder('getRules');
+
+            if (!$.isEmptyObject(result)) {
+                alert(JSON.stringify(result, null, 2));
+            }
+
+            $('#output').text(JSON.stringify(result, null, 2));
+        });
+        $('#btn-reset').on('click', function () {
+            $('#builder-basic').queryBuilder('reset');
+            $('#output').val('');
+            $('#outputdisplay').val('');
+
+        });
+
+        $('#btn-set').on('click', function () {
+            $('#builder-basic').queryBuilder('setRules', rules_basic);
+        });
+
+        $('#btn-create').on('click', function () {
+            var result = $('#builder-basic').queryBuilder('getSQL');
+
+            if (result.sql.length) {
+                $('#output').val(result.sql);
+                $('#outputdisplay').val(result.sql);
+
+                //alert(result.sql);
+            }
+        });
+
+        $('#btn-evaluate').on('click', function () {
+            //alert(JSON.stringify(rules_basic, null, 2));
+            //var inputJSON = rules_basic;
+            var inputJSON = $('#builder-basic').queryBuilder('getRules');
+            var result = convertToMSRuleEngine(inputJSON);
+            $('#output').val(JSON.stringify(result, null, 2));
+        });
+        $("#approverId").change(function () {
+            var id = $("#approverId").val();
+            var url = '/admin/project/' + @ViewBag.ProjectId+'/Approval/getemailids'
+            $.ajax({
+                url: url,
+                data: { approverId: id },
+                type: 'GET',
+                datatype: 'json',
+                success: function (r) {
+                    $("#txtemails").val(r);
+                },
+                error: function (e) {
+                    alert(e);
+                },
+            });
+        });
+        $('#builder-basic_group_1').hide();
+
+        function convertToMSRuleEngine(inputJSON, workflowName = 'WorkflowName', ruleName = 'CustomRule') {
+            //escape value based on type
+            function escapeValue(val, type) {
+                if (val === null || val === undefined) return null;
+                if (typeof val === 'boolean' || typeof val === 'number') return val;
+                if (typeof val === 'date' || typeof val === 'string' || typeof val === 'double') {
+                    return `'${String(val).replace(/'/g, "\\'")}'`;
+                }
+                return val;
+            }
+            //handle individual rule
+            function parseRule(rule) {
+                //alert(rule.condition);
+                //recursive: group rule
+                if (rule.condition && Array.isArray(rule.rules)) {
+                    //alert(rule.condition);
+                    //alert(rule.rules);
+                    const logical = rule.condition.toLowerCase();
+                    const rules = rule.rules.map(parseRule).filter(Boolean);
+                    const joined = rules.join(` ${logical} `);
+                    return rule.not ? `!(${joined})` : `(${joined})`;
+                }
+                //leaf node rule
+                const field = `input1.${rule.field}`;
+                const op = rule.operator;
+                const type = rule.type;
+
+                if (op === 'in' || op === 'not_in') {
+                    const values = (Array.isArray(rule.value) ? rule.value : [rule.value]).map(v => escapeValue(v, type)).join(', ');
+                    return op === 'in' ? `[${values}].includes(${field})` : `![${values}].includes(${field})`
+                }
+                const value = escapeValue(rule.value, type);
+                switch (op) {
+                    case 'equal': return `${field} == ${value}`;
+                    case 'less': return `${field} < ${value}`;
+                    case 'less_or_equal': return `${field} <= ${value}`;
+                    case 'greater': return `${field} > ${value}`;
+                    case 'greater_or_equal': return `${field} >= ${value}`;
+                    case 'between': return `(${field} > ${value[0]} && ${field} < ${value[1]})`;
+                    case 'not_between': return `!(${field} > ${value[0]} && ${field} < ${value[1]})`;
+                    case 'is_null': return `${field} == null`;
+                    case 'is_not_null': return `${field} != null`;
+                    default: return `${field} ${op} ${value}`;//fallback
+                }
+            }
+            //create final expression
+            const finalExpression = parseRule(inputJSON);
+            return {
+                WorkflowName: workflowName,
+                Rules: [
+                    {
+                        RuleName: ruleName,
+                        //RuleExpressionType: 'LambdaExpression',
+                        Expression: finalExpression,
+                        SuccessEvent: 'Rule passed',
+                        ErrorMessage: 'Rule failed',
+                        Enabled: true
+                    }
+                ]
+            };
+        }
+
+        function convertToJsonRulesEngine(queryBuilderJSON) {
+            function parseRules(rules, condition = 'any') {
+                const group = [];
+                for (const rule of rules) {
+                    if (rule.condition && Array.isArray(rule.rules)) {
+                        group.push({
+                            [rule.condition.toLowerCase() === 'and' ? 'all' : 'any']:
+                                parseRules(rule.rules, rule.condition)
+                        });
+                    }
+                    else {
+                        const operatorMap = {
+                            equal: 'equal',
+                            not_equal: 'notEqual',
+                            in: 'in',
+                            not_in: 'notIn',
+                            less: 'lessThan',
+                            less_or_equal: 'lessThanInclusive',
+                            greater: 'greaterThan',
+                            greater_or_equal: 'greaterThanInclusive',
+                            between: 'between',
+                            not_between: 'notBetween',
+                            is_null: 'equal',
+                            is_not_null: 'notEqual'
+                        };
+                        const mappedOperator = operatorMap[rule.operator] || ruel.operator;
+                        const ruleObj = {
+                            fact: 'input1',
+                            path: `.${rule.field}`,
+                            operator: mappedOperator,
+                            value:
+                                rule.operator === 'is_null' ? null :
+                                    rule.operator === 'is_not_null' ? null :
+                                        mappedOperator === 'between' || mappedOperator === 'notBetween' ? rule.value : rule.value
+                        };
+                        group.push(ruleObj);
+                    }
+                }
+                return group;
+            }
+            const rootCondition = queryBuilderJSON.condition.toLowerCase() === 'and' ? 'all' : 'any';
+
+            return {
+                conditions: {
+                    [rootCondition]: parseRules(queryBuilderJSON.rules, queryBuilderJSON.condition)
+                },
+                event: {
+                    type: 'success',
+                    params: {
+                        message: 'Rule matched'
+                    }
+                }
+            }
+        }
+
+    </script>
+}
+

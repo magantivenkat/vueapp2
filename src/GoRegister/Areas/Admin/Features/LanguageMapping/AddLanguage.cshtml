@@ -1,0 +1,152 @@
+﻿@using GoRegister.ApplicationCore.Domain.ServiceLanguageMapping
+@model GoRegister.ApplicationCore.Domain.ServiceLanguageMapping.ServiceLanguageMappingModel
+<div class="card">
+	<div class="card-header">
+		<h3>
+			MRF Language Mapping
+		</h3>
+	</div>
+	<div class="card-body">
+		<div class="row">
+			<div class="col-md-4">
+				@using (Html.BeginForm())
+				{
+					<div class="form-group">
+						<label asp-for="RequestLanguage">Select Languages(s)</label>
+						<select asp-for="LanguageId" class="auto-complete-select form-control">
+							@if (ViewBag.LanguageList != null)
+							{
+								foreach (var cty in ViewBag.LanguageList)
+								{
+									<option value="@cty.Value">@cty.Text</option>
+								}
+							}
+						</select>
+						<input type="hidden" id="rql" asp-for="RequestLanguage" />
+						<input type="hidden" id="rqlid" asp-for="LanguageId" />
+						<input type="hidden" id="rqlactive" asp-for="IsActive" />
+						<input type="hidden" id="addedit" asp-for="AddEdit" />
+					</div>
+					<div>
+						<input class="btn btn-success mt-2" type="submit" value="Save" id="save" />
+						<button type="button" class="btn btn-secondary mt-2" id="clear" name="clear">
+							Clear
+						</button>
+					</div>
+				}
+			</div>
+		</div>
+	</div>
+</div>
+
+
+@if (TempData["ErrorMessage"] != null)
+{
+	<div class="alert alert-danger">
+		@TempData["ErrorMessage"]
+	</div>
+}
+@if (TempData["SuccessMessage"] != null)
+{
+	<div class="alert alert-success">
+		@TempData["SuccessMessage"]
+	</div>
+}
+
+
+<div class="card">
+	<div class="card-header">
+		<h3>
+			Mapped Language(s)
+		</h3>
+	</div>
+	<div class="card-body">
+		<table class="table table-hover table-bordered">
+			<thead class="table-dark">
+				<tr>
+					<th style="width:45%">Language(s)</th>
+					<th style="width:35%">IsActive</th>
+					<th style="width:20%">Action</th>
+				</tr>
+			</thead>
+			<tbody>
+				@{
+					var mappingList = ViewBag.ServiceLanguageMappingList as List<ServiceLanguageMappingModel>;
+				}
+				@if (mappingList == null || !mappingList.Any())
+				{
+					<tr>
+						<td colspan="4" class="text-center">No language mapped</td>
+					</tr>
+				}
+				else
+				{
+					foreach (var dt in mappingList)
+					{
+						<tr>
+							<td>
+								@dt.RequestLanguage
+							</td>
+							<td>
+								@(dt.IsActive ? "Active" : "Inactive")
+							</td>
+							<td>
+								<form asp-action="ToggleStatus"
+									  asp-route-projectId="@ViewBag.ProjectId"
+									  asp-route-langId="@dt.LanguageId"
+									  method="post">
+									<button type="submit"
+											class="btn btn-outline-primary toggleBtn" style="width: 105px;">
+										@(dt.IsActive ? "Deactivate" : "Activate")
+									</button>
+								</form>
+							</td>
+						</tr>
+					}
+				}
+			</tbody>
+		</table>
+	</div>
+</div>
+
+@section Scripts {
+	<script>
+
+		$(document).ready(function () {
+			$('.auto-complete-select').select2({
+				multiple: true,
+				placeholder: '~ choose ~',
+				allowClear: true
+			});
+
+			if ($('#rqlid').val() != null && $('#rqlid').val() != "") {
+				var selectedValues = new Array();
+				selectedValues = $('#rqlid').val().split(',').map(function (item) {
+					return item.trim();
+				});
+				$(".auto-complete-select").val(selectedValues).trigger('change');
+			} else {
+				$(".auto-complete-select").val(null).trigger('change');
+			}
+		});
+
+		$(function () {
+			$("#save").click(function () {
+				var dt = $('.auto-complete-select').val();
+				$("#rql").val(dt);
+				$("#rqlid").val(dt);
+			});
+		});
+		
+		$(function () {
+			$("#clear").click(function () {
+				$(".auto-complete-select").prop('disabled', false);
+				$(".auto-complete-select").val(null).trigger('change');
+				$('.alert').removeClass('alert-success');
+				$('.alert').removeClass('alert-danger');
+				$('.alert').empty();
+			});
+		});		
+	</script>
+}
+

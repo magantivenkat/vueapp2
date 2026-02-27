@@ -1,0 +1,65 @@
+{
+  "version": "1.0",
+  "defaultProvider": "cdnjs",
+  "libraries": [
+    {
+      "provider": "jsdelivr",
+      "library": "sweetalert2@11.22.4",
+      "destination": "wwwroot/assets/sweetalert2/"
+    },
+    {
+      "library": "bootbox.js@5.4.0",
+      "destination": "wwwroot/assets/bootbox.js/"
+    },
+    {
+      "library": "datatables@1.10.19",
+      "destination": "wwwroot/assets/datatables/"
+    },
+    {
+      "library": "Ladda@1.0.6",
+      "destination": "wwwroot/assets/vendor/Ladda/"
+    },
+    {
+      "library": "select2@4.1.0-beta.1",
+      "destination": "wwwroot/assets/select2/"
+    },
+    {
+      "library": "select2-bootstrap-theme@0.1.0-beta.10",
+      "destination": "wwwroot/assets/select2-bootstrap-theme/"
+    },
+    {
+      "library": "datatables.net-rowreorder@1.2.7",
+      "destination": "wwwroot/assets/datatables/datatables.net-rowreorder/"
+    },
+    {
+      "library": "datatables.net-rowreorder-bs4@1.2.7",
+      "destination": "wwwroot/assets/datatables/datatables.net-rowreorder-bs4/"
+    },
+    {
+      "library": "jQuery-QueryBuilder@3.0.0",
+      "destination": "wwwroot/assets/querybuilder/"
+    },
+    {
+      "provider": "jsdelivr",
+      "library": "bootstrap-datepicker@1.10.0",
+      "destination": "wwwroot/assets/vendor/bootstrap/"
+    },
+    {
+      "provider": "jsdelivr",
+      "library": "moment@2.30.1",
+      "destination": "wwwroot/assets/moment/"
+    },
+    {
+      "provider": "jsdelivr",
+      "library": "jquery-validation@1.19.5",
+      "destination": "wwwroot/assets/jqueryvalidation/"
+    },
+    {
+      "provider": "cdnjs",
+      "library": "toastr.js@2.1.4",
+      "destination": "wwwroot/assets/Toastr/"
+
+    }
+
+  ]
+}

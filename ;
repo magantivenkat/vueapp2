@@ -1,0 +1,343 @@
+
+# Please enter the commit message for your changes. Lines starting
+# with '#' will be ignored, and an empty message aborts the commit.
+#
+# On branch main
+# Changes to be committed:
+#	modified:   .gitignore
+#	modified:   GoRegister.ApplicationCore.BuildTests/Domain/Projects/Services/ProjectServiceCloneShould.cs
+#	modified:   GoRegister.ApplicationCore.BuildTests/Domain/Projects/Services/ProjectServiceShould.cs
+#	modified:   GoRegister.MRFAPI/Controllers/MRFClientRequestController.cs
+#	modified:   GoRegister.MRFAPI/GoRegister.MRFAPI.csproj
+#	modified:   GoRegister.MRFAPI/Properties/launchSettings.json
+#	modified:   GoRegister.MRFAPI/Services/IMRFClientRequestService.cs
+#	modified:   GoRegister.MRFAPI/Services/MRFClientRequestService.cs
+#	modified:   GoRegister.MRFAPI/Startup.cs
+#	modified:   GoRegister.MRFAPI/appsettings.json
+#	modified:   src/GoRegister.ApplicationCore/Data/ApplicationDbContext.cs
+#	modified:   src/GoRegister.ApplicationCore/Data/Enums/FieldTypeEnum.cs
+#	modified:   src/GoRegister.ApplicationCore/Data/Models/Emails/Email.cs
+#	modified:   src/GoRegister.ApplicationCore/Data/Models/Emails/EmailTemplate.cs
+#	modified:   src/GoRegister.ApplicationCore/Data/Models/Language.cs
+#	modified:   src/GoRegister.ApplicationCore/Data/Models/MRFApprovalActionDetails.cs
+#	modified:   src/GoRegister.ApplicationCore/Data/Models/MRFApprovalRuleDetails.cs
+#	modified:   src/GoRegister.ApplicationCore/Data/Models/MRFClientResponseDetails.cs
+#	modified:   src/GoRegister.ApplicationCore/Data/Models/MRFLanguage.cs
+#	modified:   src/GoRegister.ApplicationCore/Data/Models/MRFLanguageResource.cs
+#	modified:   src/GoRegister.ApplicationCore/Data/Models/Query/GetRegistrationFieldsForUser_Result.cs
+#	modified:   src/GoRegister.ApplicationCore/Domain/DomainRegistration.cs
+#	modified:   src/GoRegister.ApplicationCore/Domain/Projects/Commands/CreateProject/CreateProjectHandler.cs
+#	modified:   src/GoRegister.ApplicationCore/Domain/Projects/Services/IProjectService.cs
+#	modified:   src/GoRegister.ApplicationCore/Domain/Registration/Fields/BaseSingleFieldDisplayModel.cs
+#	modified:   src/GoRegister.ApplicationCore/Domain/Registration/Fields/Country/CountryFormDriver.cs
+#	modified:   src/GoRegister.ApplicationCore/Domain/Registration/Fields/Date/DateFieldFormDriver.cs
+#	modified:   src/GoRegister.ApplicationCore/Domain/Registration/Fields/Email/EmailFieldFormDriver.cs
+#	modified:   src/GoRegister.ApplicationCore/Domain/Registration/Fields/FirstName/FirstNameFieldFormDriver.cs
+#	modified:   src/GoRegister.ApplicationCore/Domain/Registration/Fields/FormDriverRegistration.cs
+#	modified:   src/GoRegister.ApplicationCore/Domain/Registration/Fields/GenericFieldDisplayModel.cs
+#	modified:   src/GoRegister.ApplicationCore/Domain/Registration/Fields/Header/HeaderFormDriver.cs
+#	modified:   src/GoRegister.ApplicationCore/Domain/Registration/Fields/HorizontalRule/HorizontalRuleFormDriver.cs
+#	modified:   src/GoRegister.ApplicationCore/Domain/Registration/Fields/Html/HtmlFormDriver.cs
+#	modified:   src/GoRegister.ApplicationCore/Domain/Registration/Fields/LastName/LastNameFieldFormDriver.cs
+#	modified:   src/GoRegister.ApplicationCore/Domain/Registration/Fields/MRFDestination/MRFDestinationFieldDisplayModel.cs
+#	modified:   src/GoRegister.ApplicationCore/Domain/Registration/Fields/MRFDestination/MRFDestinationFieldFormDriver.cs
+#	modified:   src/GoRegister.ApplicationCore/Domain/Registration/Fields/MRFRequestorCountry/MRFRequestorCountryFormDriver.cs
+#	modified:   src/GoRegister.ApplicationCore/Domain/Registration/Fields/MRFServicingCountry/MRFServicingCountryFormDriver.cs
+#	modified:   src/GoRegister.ApplicationCore/Domain/Registration/Fields/PresentationFieldDriver.cs
+#	modified:   src/GoRegister.ApplicationCore/Domain/Registration/Fields/Session/SessionFieldFormDriver.cs
+#	modified:   src/GoRegister.ApplicationCore/Domain/Registration/Fields/SingleSelect/SingleSelectFormDriver.cs
+#	modified:   src/GoRegister.ApplicationCore/Domain/Registration/Fields/SubHeader/SubHeaderDisplayModel.cs
+#	modified:   src/GoRegister.ApplicationCore/Domain/Registration/Fields/SubHeader/SubHeaderFormDriver.cs
+#	modified:   src/GoRegister.ApplicationCore/Domain/Registration/Fields/TelephoneNumber/TelephoneNumberFieldFormDriver.cs
+#	modified:   src/GoRegister.ApplicationCore/Domain/Registration/Fields/Text/TextFieldDisplayModel.cs
+#	modified:   src/GoRegister.ApplicationCore/Domain/Registration/Fields/Text/TextFieldFormDriver.cs
+#	modified:   src/GoRegister.ApplicationCore/Domain/Registration/Fields/TextArea/TextAreaFieldFormDriver.cs
+#	modified:   src/GoRegister.ApplicationCore/Domain/Registration/FormModel.cs
+#	modified:   src/GoRegister.ApplicationCore/Domain/Registration/Framework/Builder/IFieldEditorModel.cs
+#	modified:   src/GoRegister.ApplicationCore/Domain/Registration/Framework/FormDriverBase.cs
+#	modified:   src/GoRegister.ApplicationCore/Domain/Registration/Framework/IFieldDisplayModel.cs
+#	modified:   src/GoRegister.ApplicationCore/Domain/Registration/Framework/IFormDriver.cs
+#	modified:   src/GoRegister.ApplicationCore/Domain/Registration/Framework/InputFormDriverBase.cs
+#	modified:   src/GoRegister.ApplicationCore/Domain/Registration/Services/IFormService.cs
+#	modified:   src/GoRegister.ApplicationCore/Domain/Registration/Services/IRegistrationService.cs
+#	modified:   src/GoRegister.ApplicationCore/Domain/ServiceCountryMapping/IServiceCountryMappingService.cs
+#	modified:   src/GoRegister.ApplicationCore/Domain/Settings/Services/IProjectSettingsAccessor.cs
+#	modified:   src/GoRegister.ApplicationCore/Domain/TPNReports/TPNReportService.cs
+#	modified:   src/GoRegister.ApplicationCore/GoRegister.ApplicationCore.csproj
+#	modified:   src/GoRegister.ApplicationCore/Helpers/Constants.cs
+#	modified:   src/GoRegister.ApplicationCore/Services/Email/IEmailSendingService.cs
+#	modified:   src/GoRegister.ApplicationCore/Services/ServicesRegistration.cs
+#	modified:   src/GoRegister.Migrations/ApplicationDbContextModelSnapshot.cs
+#	modified:   src/GoRegister/.platform/hooks/predeploy/10_install_ca_cert.sh
+#	modified:   src/GoRegister/Areas/Admin/Features/Delegates/DelegatesController.cs
+#	modified:   src/GoRegister/Areas/Admin/Features/Emails/CreateEditEmail.cs
+#	modified:   src/GoRegister/Areas/Admin/Features/Emails/CreateEditEmailLayout.cs
+#	modified:   src/GoRegister/Areas/Admin/Features/Emails/ListEmails.cs
+#	modified:   src/GoRegister/Areas/Admin/Views/Shared/Components/Sidebar/Default.cshtml
+#	modified:   src/GoRegister/Areas/Admin/Views/Shared/_Layout.cshtml
+#	modified:   src/GoRegister/Controllers/UserController.cs
+#	modified:   src/GoRegister/Features/Register/Index.cshtml
+#	modified:   src/GoRegister/Features/Register/IndexHandler.cs
+#	modified:   src/GoRegister/Features/Register/RegisterController.cs
+#	modified:   src/GoRegister/Features/Register/RegisterHandler.cs
+#	modified:   src/GoRegister/Framework/Security/Middleware/Constants/ContentSecurityOptionsConstants.cs
+#	modified:   src/GoRegister/GoRegister.csproj
+#	modified:   src/GoRegister/Startup.cs
+#	modified:   src/GoRegister/Views/Shared/_Layout.cshtml
+#	modified:   src/GoRegister/appsettings.json
+#	modified:   src/GoRegister/clientapp/package-lock.json
+#	modified:   src/GoRegister/clientapp/package.json
+#	modified:   src/GoRegister/clientapp/src/App.vue
+#	modified:   src/GoRegister/clientapp/src/adminspa/emails/api.js
+#	modified:   src/GoRegister/clientapp/src/builder/App.vue
+#	modified:   src/GoRegister/clientapp/src/builder/FieldEditor.vue
+#	modified:   src/GoRegister/clientapp/src/builder/store/mutations.js
+#	modified:   src/GoRegister/clientapp/src/builder/store/state.js
+#	modified:   src/GoRegister/clientapp/src/client.js
+#	modified:   src/GoRegister/clientapp/src/components/FormGenerator.vue
+#	modified:   src/GoRegister/clientapp/src/components/FormalForm.vue
+#	modified:   src/GoRegister/clientapp/src/components/fields/MRFDestination.vue
+#	modified:   src/GoRegister/clientapp/src/components/fields/TextInput.vue
+#	modified:   src/GoRegister/clientapp/src/components/wizard/FormWizard.vue
+#	modified:   src/GoRegister/clientapp/src/ui/draggable/draggable-fields.vue
+#	modified:   src/GoRegister/libman.json
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/README.md
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/dist/sweetalert2.all.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/dist/sweetalert2.all.min.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/dist/sweetalert2.css
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/dist/sweetalert2.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/dist/sweetalert2.min.css
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/dist/sweetalert2.min.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/package.json
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/SweetAlert.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/SweetAlert.min.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/constants.min.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/globalState.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/globalState.min.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/instanceMethods.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/instanceMethods.min.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/instanceMethods/_main.min.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/instanceMethods/buttons-handlers.min.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/instanceMethods/close.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/instanceMethods/close.min.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/instanceMethods/enable-disable-elements.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/instanceMethods/enable-disable-elements.min.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/instanceMethods/getInput.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/instanceMethods/getInput.min.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/instanceMethods/hideLoading.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/instanceMethods/hideLoading.min.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/instanceMethods/keydown-handler.min.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/instanceMethods/popup-click-handler.min.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/instanceMethods/progress-steps.min.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/instanceMethods/show-reset-validation-error.min.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/instanceMethods/update.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/instanceMethods/update.min.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/privateMethods.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/privateMethods.min.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/privateProps.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/privateProps.min.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/staticMethods.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/staticMethods.min.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/staticMethods/argsToParams.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/staticMethods/argsToParams.min.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/staticMethods/dom.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/staticMethods/dom.min.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/staticMethods/fire.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/staticMethods/fire.min.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/staticMethods/mixin.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/staticMethods/mixin.min.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/staticMethods/queue.min.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/staticMethods/showLoading.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/staticMethods/showLoading.min.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/staticMethods/timer.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/staticMethods/timer.min.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/sweetalert2.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/sweetalert2.min.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/sweetalert2.scss
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/utils/DismissReason.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/utils/DismissReason.min.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/utils/Timer.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/utils/Timer.min.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/utils/aria.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/utils/aria.min.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/utils/classes.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/utils/classes.min.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/utils/defaultInputValidators.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/utils/defaultInputValidators.min.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/utils/dom/animationEndEvent.min.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/utils/dom/domUtils.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/utils/dom/domUtils.min.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/utils/dom/getters.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/utils/dom/getters.min.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/utils/dom/index.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/utils/dom/index.min.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/utils/dom/init.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/utils/dom/init.min.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/utils/dom/inputUtils.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/utils/dom/inputUtils.min.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/utils/dom/measureScrollbar.min.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/utils/dom/parseHtmlToContainer.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/utils/dom/parseHtmlToContainer.min.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/utils/dom/renderers/render.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/utils/dom/renderers/render.min.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/utils/dom/renderers/renderActions.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/utils/dom/renderers/renderActions.min.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/utils/dom/renderers/renderCloseButton.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/utils/dom/renderers/renderCloseButton.min.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/utils/dom/renderers/renderContainer.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/utils/dom/renderers/renderContainer.min.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/utils/dom/renderers/renderContent.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/utils/dom/renderers/renderContent.min.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/utils/dom/renderers/renderFooter.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/utils/dom/renderers/renderFooter.min.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/utils/dom/renderers/renderHeader.min.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/utils/dom/renderers/renderIcon.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/utils/dom/renderers/renderIcon.min.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/utils/dom/renderers/renderImage.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/utils/dom/renderers/renderImage.min.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/utils/dom/renderers/renderInput.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/utils/dom/renderers/renderInput.min.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/utils/dom/renderers/renderPopup.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/utils/dom/renderers/renderPopup.min.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/utils/dom/renderers/renderProgressSteps.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/utils/dom/renderers/renderProgressSteps.min.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/utils/dom/renderers/renderTitle.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/utils/dom/renderers/renderTitle.min.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/utils/ieFix.min.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/utils/iosFix.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/utils/iosFix.min.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/utils/isNodeEnv.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/utils/isNodeEnv.min.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/utils/openPopup.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/utils/openPopup.min.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/utils/params.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/utils/params.min.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/utils/scrollbarFix.min.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/utils/setParameters.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/utils/setParameters.min.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/utils/utils.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/src/utils/utils.min.js
+#	modified:   src/GoRegister/wwwroot/assets/sweetalert2/sweetalert2.d.ts
+#	modified:   src/GoRegister/wwwroot/assets/vendor/bootstrap/LICENSE
+#
+# Untracked files:
+#	GoRegister.MRFAPI/Controllers/AuthController.cs
+#	GoRegister.MRFAPI/Middleware/JWTAuthentication.cs
+#	GoRegister.MRFAPI/aws-logger-errors.txt
+#	GoRegister.MRFAPI/wwwroot/
+#	deployments/
+#	src/GoRegister.ApplicationCore/Data/Enums/ResourceType.cs
+#	src/GoRegister.ApplicationCore/Data/Models/FieldOptionResource.cs
+#	src/GoRegister.ApplicationCore/Data/Models/Fields/ApproverField1.cs
+#	src/GoRegister.ApplicationCore/Data/Models/Fields/ApproverField2.cs
+#	src/GoRegister.ApplicationCore/Data/Models/Fields/ApproverField3.cs
+#	src/GoRegister.ApplicationCore/Data/Models/Fields/BudgetField.cs
+#	src/GoRegister.ApplicationCore/Data/Models/LanguageResource.cs
+#	src/GoRegister.ApplicationCore/Data/Models/MRFApproverDetails.cs
+#	src/GoRegister.ApplicationCore/Data/Models/MRFApprvalMAPWithUFR.cs
+#	src/GoRegister.ApplicationCore/Domain/Approval/
+#	src/GoRegister.ApplicationCore/Domain/Auth/
+#	src/GoRegister.ApplicationCore/Domain/CustomFieldResource/
+#	src/GoRegister.ApplicationCore/Domain/LanguageMapping/
+#	src/GoRegister.ApplicationCore/Domain/Languages/
+#	src/GoRegister.ApplicationCore/Domain/Registration/Fields/Approver/
+#	src/GoRegister.ApplicationCore/Domain/Registration/Fields/Budget/
+#	src/GoRegister.ApplicationCore/Domain/Registration/Models/ReviewModel.cs
+#	src/GoRegister.Migrations/20251113131556_AddColumnFieldDisplayValue.Designer.cs
+#	src/GoRegister.Migrations/20251113131556_AddColumnFieldDisplayValue.cs
+#	src/GoRegister.Migrations/20251124114200_CreateMRFApprvalMAPWithUFR.Designer.cs
+#	src/GoRegister.Migrations/20251124114200_CreateMRFApprvalMAPWithUFR.cs
+#	src/GoRegister.Migrations/20251125124504_statuscolumnadded.Designer.cs
+#	src/GoRegister.Migrations/20251125124504_statuscolumnadded.cs
+#	src/GoRegister.Migrations/20251126142212_AddFieldsintoMRFApprvalMAPWithUFR.Designer.cs
+#	src/GoRegister.Migrations/20251126142212_AddFieldsintoMRFApprvalMAPWithUFR.cs
+#	src/GoRegister.Migrations/20251203073921_MRFApproverDetailsTable.Designer.cs
+#	src/GoRegister.Migrations/20251203073921_MRFApproverDetailsTable.cs
+#	src/GoRegister.Migrations/20251203111610_ProjectIdNULLinLanguageResource.Designer.cs
+#	src/GoRegister.Migrations/20251203111610_ProjectIdNULLinLanguageResource.cs
+#	src/GoRegister.Migrations/20251203114601_language translations.Designer.cs
+#	src/GoRegister.Migrations/20251203114601_language translations.cs
+#	src/GoRegister.Migrations/20251208101110_update language resource table projectid to null.Designer.cs
+#	src/GoRegister.Migrations/20251208101110_update language resource table projectid to null.cs
+#	src/GoRegister.Migrations/20251211032839_AddedIsactiveonLanguageResource.Designer.cs
+#	src/GoRegister.Migrations/20251211032839_AddedIsactiveonLanguageResource.cs
+#	src/GoRegister.Migrations/20251211081812_AddedIsactiveonMRFLanguage.Designer.cs
+#	src/GoRegister.Migrations/20251211081812_AddedIsactiveonMRFLanguage.cs
+#	src/GoRegister.Migrations/20251215134708_reminderemaildbchanges.Designer.cs
+#	src/GoRegister.Migrations/20251215134708_reminderemaildbchanges.cs
+#	src/GoRegister.Migrations/20260212132416_AddResourceTypeColumnForLanguage.Designer.cs
+#	src/GoRegister.Migrations/20260212132416_AddResourceTypeColumnForLanguage.cs
+#	src/GoRegister.Migrations/20260216073346_MRFLanguageResourceTableUpdate.Designer.cs
+#	src/GoRegister.Migrations/20260216073346_MRFLanguageResourceTableUpdate.cs
+#	src/GoRegister.Migrations/20260216112830_AddFieldOptionResourceTable.Designer.cs
+#	src/GoRegister.Migrations/20260216112830_AddFieldOptionResourceTable.cs
+#	src/GoRegister.Migrations/20260217091357_LanguageCodeinFieldOptionResource.Designer.cs
+#	src/GoRegister.Migrations/20260217091357_LanguageCodeinFieldOptionResource.cs
+#	src/GoRegister/Areas/Admin/Features/Approval/
+#	src/GoRegister/Areas/Admin/Features/CustomFieldMapping/
+#	src/GoRegister/Areas/Admin/Features/LanguageMapping/
+#	src/GoRegister/Features/Register/Approve.cshtml
+#	src/GoRegister/Features/Register/Denied.cshtml
+#	src/GoRegister/Features/Register/Error.cshtml
+#	src/GoRegister/Features/Register/ReviewController.cs
+#	src/GoRegister/Features/Register/Success.cshtml
+#	src/GoRegister/ScaffoldingReadme.txt
+#	src/GoRegister/clientapp/src/config/
+#	src/GoRegister/robots.txt
+#	src/GoRegister/wwwroot/assets/jqueryvalidation/
+#	src/GoRegister/wwwroot/assets/moment/
+#	src/GoRegister/wwwroot/assets/querybuilder/
+#	src/GoRegister/wwwroot/assets/select2/
+#	src/GoRegister/wwwroot/assets/sweetalert2/dist/sweetalert2.esm.all.js
+#	src/GoRegister/wwwroot/assets/sweetalert2/dist/sweetalert2.esm.all.min.js
+#	src/GoRegister/wwwroot/assets/sweetalert2/dist/sweetalert2.esm.js
+#	src/GoRegister/wwwroot/assets/sweetalert2/dist/sweetalert2.esm.min.js
+#	src/GoRegister/wwwroot/assets/sweetalert2/src/buttons-handlers.js
+#	src/GoRegister/wwwroot/assets/sweetalert2/src/buttons-handlers.min.js
+#	src/GoRegister/wwwroot/assets/sweetalert2/src/instanceMethods/_destroy.js
+#	src/GoRegister/wwwroot/assets/sweetalert2/src/instanceMethods/_destroy.min.js
+#	src/GoRegister/wwwroot/assets/sweetalert2/src/instanceMethods/validation-message.js
+#	src/GoRegister/wwwroot/assets/sweetalert2/src/instanceMethods/validation-message.min.js
+#	src/GoRegister/wwwroot/assets/sweetalert2/src/keydown-handler.js
+#	src/GoRegister/wwwroot/assets/sweetalert2/src/keydown-handler.min.js
+#	src/GoRegister/wwwroot/assets/sweetalert2/src/popup-click-handler.js
+#	src/GoRegister/wwwroot/assets/sweetalert2/src/popup-click-handler.min.js
+#	src/GoRegister/wwwroot/assets/sweetalert2/src/staticMethods/bindClickHandler.js
+#	src/GoRegister/wwwroot/assets/sweetalert2/src/staticMethods/bindClickHandler.min.js
+#	src/GoRegister/wwwroot/assets/sweetalert2/src/staticMethods/eventHandlers.js
+#	src/GoRegister/wwwroot/assets/sweetalert2/src/staticMethods/eventHandlers.min.js
+#	src/GoRegister/wwwroot/assets/sweetalert2/src/types.js
+#	src/GoRegister/wwwroot/assets/sweetalert2/src/types.min.js
+#	src/GoRegister/wwwroot/assets/sweetalert2/src/utils/EventEmitter.js
+#	src/GoRegister/wwwroot/assets/sweetalert2/src/utils/EventEmitter.min.js
+#	src/GoRegister/wwwroot/assets/sweetalert2/src/utils/draggable.js
+#	src/GoRegister/wwwroot/assets/sweetalert2/src/utils/draggable.min.js
+#	src/GoRegister/wwwroot/assets/sweetalert2/src/utils/getTemplateParams.js
+#	src/GoRegister/wwwroot/assets/sweetalert2/src/utils/getTemplateParams.min.js
+#	src/GoRegister/wwwroot/assets/sweetalert2/src/utils/scrollbar.js
+#	src/GoRegister/wwwroot/assets/sweetalert2/src/utils/scrollbar.min.js
+#	src/GoRegister/wwwroot/assets/sweetalert2/themes/
+#	src/GoRegister/wwwroot/assets/vendor/bootstrap/dist/css/bootstrap-datepicker.css
+#	src/GoRegister/wwwroot/assets/vendor/bootstrap/dist/css/bootstrap-datepicker.css.map
+#	src/GoRegister/wwwroot/assets/vendor/bootstrap/dist/css/bootstrap-datepicker.min.css
+#	src/GoRegister/wwwroot/assets/vendor/bootstrap/dist/css/bootstrap-datepicker.standalone.css
+#	src/GoRegister/wwwroot/assets/vendor/bootstrap/dist/css/bootstrap-datepicker.standalone.css.map
+#	src/GoRegister/wwwroot/assets/vendor/bootstrap/dist/css/bootstrap-datepicker.standalone.min.css
+#	src/GoRegister/wwwroot/assets/vendor/bootstrap/dist/css/bootstrap-datepicker3.css
+#	src/GoRegister/wwwroot/assets/vendor/bootstrap/dist/css/bootstrap-datepicker3.css.map
+#	src/GoRegister/wwwroot/assets/vendor/bootstrap/dist/css/bootstrap-datepicker3.min.css
+#	src/GoRegister/wwwroot/assets/vendor/bootstrap/dist/css/bootstrap-datepicker3.standalone.css
+#	src/GoRegister/wwwroot/assets/vendor/bootstrap/dist/css/bootstrap-datepicker3.standalone.css.map
+#	src/GoRegister/wwwroot/assets/vendor/bootstrap/dist/css/bootstrap-datepicker3.standalone.min.css
+#	src/GoRegister/wwwroot/assets/vendor/bootstrap/dist/js/bootstrap-datepicker.js
+#	src/GoRegister/wwwroot/assets/vendor/bootstrap/dist/js/bootstrap-datepicker.min.js
+#	src/GoRegister/wwwroot/assets/vendor/bootstrap/dist/locales/
+#	src/GoRegister/wwwroot/assets/vendor/bootstrap/js/
+#	src/GoRegister/wwwroot/assets/vendor/bootstrap/less/
+#	src/GoRegister/wwwroot/assets/vendor/bootstrap/package.json
+#	src/GoRegister/wwwroot/assets/vendor/bootstrap/readme.md
+#	src/GoRegister/wwwroot/assets/vendor/jquery-validation-unobtrusive/LICENSE.txt
+#	src/GoRegister/wwwroot/assets/vendor/jquery/LICENSE.txt
+#	src/GoRegister/wwwroot/assets/vendor/tinymce_5.0.13/tinymce/changelog.txt
+#	src/GoRegister/wwwroot/assets/vendor/tinymce_5.0.13/tinymce/js/tinymce/license.txt
+#

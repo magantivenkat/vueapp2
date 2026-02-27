@@ -1,0 +1,173 @@
+﻿@using GoRegister.ApplicationCore.Domain.CustomFieldResource
+@model GoRegister.ApplicationCore.Domain.CustomFieldResource.CustomFieldResourceViewModel
+
+
+<div class="card">
+	<div class="card-header">
+		<h3>Custom Field Resource</h3>
+	</div>
+	<div class="card-body">
+
+		<form asp-action="AddCustomFieldMapping" asp-route-projectId="@Model.ProjectId" method="post">
+
+			<input type="hidden" asp-for="ProjectId" />
+			<input type="hidden" asp-for="MRFLanguageResourceId" />
+
+			@if (Model.IsEditMode)
+			{
+				<input type="hidden" name="SelectedLanguageId" value="@Model.SelectedLanguageId" />
+				<input type="hidden" name="SelectedFieldId" value="@Model.SelectedFieldId" />
+			}
+
+			<div class="form-group">
+				<div class="row">
+					<div class="col-md-4">
+						<label>Language Selection</label>
+						<select asp-for="SelectedLanguageId" asp-items="Model.Languages" class="form-control" disabled="@(Model.IsEditMode ? "disabled" : null)">
+							<option value="">-- choose --</option>
+						</select>
+					</div>
+
+					<div class="col-md-4">
+						<label>Custom Field</label>
+						<select asp-for="SelectedFieldId" asp-items="Model.CustomFields" class="form-control" disabled="@(Model.IsEditMode ? "disabled" : null)">
+							<option value="">-- choose --</option>
+						</select>
+					</div>
+				</div>
+			</div>
+			<div class="form-group">
+				<div class="row">
+					<div class="col-md-4">
+						<label>Language Resource</label>
+						<input asp-for="LanguageResourceText" class="form-control" />
+					</div>
+				</div>
+			</div>
+
+			<button class="btn btn-success mt-2" id="save">
+			@(Model.IsEditMode ? "Update" : "Save")
+			</button>
+
+			<button type="button" class="btn btn-secondary mt-2" id="clear" name="clear">
+				Clear
+			</button>
+
+		</form>
+	</div>
+</div>
+
+<!-- ERROR MESSAGE (Inline Validation: duplicate, missing fields) -->
+@if (!string.IsNullOrEmpty(Model.ValidationMessage))
+{
+	<div class="alert alert-danger">
+		@Model.ValidationMessage
+	</div>
+}
+
+<!-- SUCCESS MESSAGE (Redirect-based) -->
+@if (TempData["SuccessMessage"] != null)
+{
+	<div class="alert alert-success">
+		@TempData["SuccessMessage"]
+	</div>
+}
+
+
+
+<div class="card">
+	<div class="card-header">
+		<h3>Language Resource Details</h3>
+	</div>
+	<div class="card-body">
+
+		<table class="table table-hover table-bordered">
+			<thead class="table-dark">
+				<tr>
+					<th>Language</th>
+					<th>Custom Field</th>
+					<th>Resource</th>
+					<th>IsActive</th>
+					<th>Edit</th>
+					<th>Action</th>
+				</tr>
+			</thead>
+			<tbody>
+				@if (Model.ExistingResources == null || !Model.ExistingResources.Any())
+				{
+					<tr>
+						<td colspan="6" class="text-center text-muted">
+							No custom field resource mappings found.
+						</td>
+					</tr>
+				}
+				@foreach (var item in Model.ExistingResources)
+				{
+					<tr>
+						<td>@item.LanguageName</td>
+						<td>@item.FieldName</td>
+						<td>@item.ResourceText</td>
+						<td>@(item.IsActive ? "Active" : "Inactive")</td>
+						<td>
+							<form asp-action="Edit" asp-route-id="@item.Id" asp-route-projectId="@Model.ProjectId" method="get">
+								<button class="btn btn-outline-primary toggleBtn">Edit</button>
+							</form>
+						</td>
+						<td>
+							<form asp-action="ToggleStatus"
+								  asp-route-projectId="@Model.ProjectId"
+								  asp-route-id="@item.Id"
+								  method="post">
+								<button type="submit"
+										class="btn btn-outline-primary toggleBtn" style="width: 105px;">
+									@(item.IsActive ? "Deactivate" : "Activate")
+								</button>
+							</form>
+						</td>
+					</tr>
+				}
+			</tbody>
+		</table>
+	</div>
+</div>
+@section Scripts {
+	<script>
+
+		//$(function () {
+		// $("#save").click(function () {
+		// 	var dt = $('#SelectedLanguageId').val();
+		// 	var field = $('#SelectedFieldId').val();
+		// 	if (dt == '') {
+		// 		$('#smsg').text('Please select a language.');
+		// 		return;
+		// 	} else {
+		// 		$('#smsg').text('');
+		// 	}
+		// });
+
+		// $("#clearForm").click(function () {
+		// var isEditMode = @Model.IsEditMode.ToString().ToLower();
+		// if (!isEditMode) {
+		// 	document.getElementById("SelectedLanguageId").value = "";
+		// 	document.getElementById("SelectedFieldId").value = "";
+		//  document.getElementById("IsActive").value = "true";
+		// }
+		// 	$("#LanguageResourceText").val('');
+		// });
+
+		$(function () {
+			$("#clear").click(function () {
+				var isEditMode = @Model.IsEditMode.ToString().ToLower();
+				console.log(isEditMode);
+				if (!isEditMode) {
+				}
+				$("#SelectedLanguageId").val('');
+				$("#SelectedFieldId").val('');
+				$("#LanguageResourceText").val('');
+				$('.alert').removeClass('alert-success');
+				$('.alert').removeClass('alert-danger');
+				$('.alert').empty();
+			});
+		});
+	</script>
+}

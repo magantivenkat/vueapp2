@@ -1,0 +1,180 @@
+﻿@using GoRegister.ApplicationCore.Domain.Approval
+@model GoRegister.ApplicationCore.Domain.Approval.ApproverDetailsModel
+@using (Html.BeginForm())
+{
+    <div class="card">
+        <div class="card-header">
+            <h3>
+                <label id="mode">Add</label>
+                Approver Details
+                <input id="id" type="hidden" value="0" asp-for="@Model.Id" />
+            </h3>
+        </div>
+
+            <div class="card-body">
+                   <div class="row" style="padding-bottom:25px">
+                        <div class="col-md-4">
+                              <label asp-for="@Model.ApprovalFieldId" class="form-label mb-0 me-3 fw-bold">Approver Selection</label>
+                                <select asp-for="@Model.ApprovalFieldId" class="form-control approver" title="select">
+                                    <option disabled selected value="">Select Approver</option>
+                                    @if (ViewBag.ApproverList != null)
+                                    {
+                                        foreach (var a in ViewBag.ApproverList)
+                                        {
+                                            <option value="@a.Id">@a.Name</option>
+                                        }
+                                    }
+                                </select>
+                         @Html.ValidationMessageFor(Model => Model.ApprovalFieldId, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                    <div class="row" style="padding-bottom:25px">
+                        <div class="col-md-10">
+                            <table style="width:100%">
+                                <tr style="width:100%;">
+                                    <td style="width:50%;height:20%">
+                                         <label asp-for="@Model.FirstName" class="form-label mb-0 me-3 fw-bold">First Name</label>
+                                         <input type="text" style="width:100%" class="form-control firstn" asp-for="@Model.FirstName"  title="First Name"/>
+                                         <div style="height:10px">
+                                            @Html.ValidationMessageFor(Model => Model.FirstName, "", new { @class = "text-danger" })
+                                         </div> 
+                                    </td>
+                                            <td style="width:50%;padding-left:10px;">
+                                         <label asp-for="@Model.LastName" class="form-label mb-0 me-3 fw-bold">Last Name</label>
+                                         <input type="text" style="width:100%" class="form-control lastn" asp-for="@Model.LastName"  title="Last Name"/>
+                                            <div style="height:10px">
+                                                 @Html.ValidationMessageFor(Model => Model.LastName, "", new { @class = "text-danger" })
+                                            </div>
+                                        
+                                     </td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="row" style="padding-bottom:25px">
+                        <div class="col-md-10">
+                            <label asp-for="@Model.Email" class="form-label mb-0 me-3 fw-bold">Email</label>
+                            <input type="email" style="width:50%" class="form-control email" asp-for="@Model.Email" title="Email)"/>
+                            @Html.ValidationMessageFor(Model => Model.Email, "", new { @class = "text-danger" })
+                        </div>
+                    </div>
+
+                    <div class="row" style="padding-top: 20px;">
+                        <div class="col-md-10">                            
+                            <input type="submit"  id="btn-save" name="save" value="Save" class="btn btn-primary" />
+                            @if(Model!=null && Model.Id!=0)
+                            {
+                                <a class="btn btn-success" id="cancel" onclick="cancel()" >Cancel</a>
+                            }
+                            else
+                            {
+                                 <a class="btn btn-success" id="cancel" onclick="cancel()" hidden>Cancel</a>
+                        
+                            }
+                        </div>
+                    </div>
+            </div>
+    </div>
+    <div class="card">
+    <div class="card-header">
+        <h3>
+            Approver Details
+        </h3>
+    </div>
+    <div class="card-body">
+        <table class="table table-hover table-bordered">
+            <thead class="table-dark">
+                <tr>
+                    <td style="width:10%">Approver Set</td>
+                    <td style="width:20%">First Name</td>
+                    <td style="width:20%">Last Name</td>
+                    <td style="width:30%">Email</td>
+                    <td style="width:10%">Edit</td>
+                    <td style="width:10%">Delete</td>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (ApproverDetailsModel dt in ViewBag.ApprovalDetails)
+                {
+                    <tr>
+                        <td style="width:10%">
+                                @dt.ApproverSet
+                        </td>
+                        <td style="width:20%">
+                                @dt.FirstName
+                        </td>
+                        <td style="width:20%">
+                                @dt.LastName
+                        </td>
+                         <td style="width:30%">
+                                @dt.Email
+                        </td>
+                        <td style="width:10%">
+                                <a  id="edit" name="edit" class="btn btn-outline-primary" onclick=edit('@dt.Id','@dt.ApprovalFieldId','@dt.FirstName','@dt.LastName','@dt.Email')>Edit</a>                               
+                        </td>   
+                         <td style="width:10%">
+                                <button type="submit" id="delete" name="delete" class="btn btn-outline-primary" value="@dt.Id">Delete</button>                               
+                        </td>   
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+    </div>
+</div>
+}
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            var toastMessage = @Html.Raw(Json.Serialize(TempData["ToastMessage"]));
+            var toastType = @Html.Raw(Json.Serialize(TempData["ToastType"]));
+            if (toastMessage) {
+                if (toastType == "error") {
+                    toastr.error(toastMessage, 'error', {
+                        "positionClass": "toast-top-right",
+                        "closeButton": true
+                    });
+
+                } else if (toastType == "info") {
+                    toastr.info(toastMessage, 'info', {
+                        "positionClass": "toast-top-right",
+                        "closeButton": true
+                    });
+                } else if (toastType == "success") {
+                    toastr.success(toastMessage, 'success', {
+                        "positionClass": "toast-top-right",
+                        "closeButton": true
+                    });
+                } else if (toastType == "warning") {
+                    toastr.warning(toastMessage, 'warning', {
+                        "positionClass": "toast-top-right",
+                        "closeButton": true
+                    });
+                }
+            }
+        });
+             function cancel() {
+               
+                $(".approver").val("0");
+                $(".firstn").val("");
+                $(".lastn").val("");
+                $(".email").val("");
+                $("#cancel").attr("hidden", true);
+                $("#id").val("0");
+                $("#mode").text("Add");
+            }
+            function edit(id,approver,first,last, email)
+            {               
+                $(".approver").val(approver);
+                $(".firstn").val(first);
+                $(".lastn").val(last);
+                $(".email").val(email);
+                $("#id").val(id);
+                $("#cancel").attr("hidden", false);
+                $("#mode").text("Edit");
+            }
+
+    </script>
+}
+
+

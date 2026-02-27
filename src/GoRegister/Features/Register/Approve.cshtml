@@ -1,0 +1,197 @@
+﻿@model GoRegister.ApplicationCore.Domain.Registration.Models.ReviewDetails
+@using GoRegister.ApplicationCore.Data.Enums;
+@using Newtonsoft.Json;
+@using Microsoft.AspNetCore.Http;
+@{
+    ViewData["Title"] = "MRF - Approval";
+
+}
+
+<environment exclude="Development">
+    <link href="/clientapp/client/css/chunk-vendors.css" asp-append-version="true" rel="stylesheet">
+    <link href="/clientapp/client/css/app.css" asp-append-version="true" rel="stylesheet">
+</environment>
+@if (Model == null)
+{
+
+    <div>
+        <div style="padding: 50px;">
+            <center>
+                <h2>   @Context.Session.GetString("MRFREVIEWALREADY") </h2>
+                <hr>
+            </center>
+        </div>
+
+    </div>
+
+} else if(Model.Status=="Cancelled")
+{
+    <div>
+        <div style="padding: 50px;">
+            <center>
+                <h2>MRF Form has been cancelled </h2>
+                <hr>
+            </center>
+        </div>
+
+    </div>
+}
+else
+{
+     //@using (Html.BeginForm("Post", "Review", FormMethod.Post))
+     //{
+    <form id="aprvForm" asp-action="Post" asp-controller="Review" method="post" onsubmit="validate(event,this.submitted)">
+        <input type="hidden" asp-for="@Model.ApproverEmail" value="@Model.ApproverEmail" />
+        <input type="hidden" asp-for="@Model.UserId" value="@Model.UserId" />
+        <input type="hidden" asp-for="@Model.FormId" value="@Model.FormId" />
+        <input type="hidden" asp-for="@Model.UserFormResponseId" value="@Model.UserFormResponseId" />
+        <input type="hidden" asp-for="@Model.isTPNCountry" value="@Model.isTPNCountry" />
+        <input type="hidden" asp-for="@Model.EventName" value="@Model.EventName" />
+        <input type="hidden" asp-for="@Model.TPNClientEmails" value="@Model.TPNClientEmails" />
+        <div>
+
+            <div class="row">
+                <div style="padding-left:15px;padding-right:15px;width:100%">
+                    @foreach (var item in Model.Response)
+                    {
+
+                        if (item.FieldTypeId == FieldTypeEnum.SubHeader)
+                        {
+                            <div class="col-md-12">
+                                <h2>@item.Name</h2>
+                                <hr>
+                            </div>
+                        }
+                        else
+            if (item.FieldTypeId == FieldTypeEnum.HorizontalRule)
+                        {
+                            //<div class="col-md-12" style="float: left; position: relative; padding-top:10px;">
+
+                            //</div>
+
+                        }
+                        else if (item.FieldTypeId == FieldTypeEnum.TextSquare)
+                        {
+                            <div class="col-md-12" style="float: left; position: relative; padding-top:2px;">
+                                <div class="form-group">
+                                    <div class="col-md-12 col-sm-12 m-2">
+                                        <div class="col-md-4 col-sm-12" style="float: left; position: relative; padding-top:2px;">
+                                            <label> @item.Name </label>
+                                        </div>
+                                        <div class="col-md-8 col-sm-12" style="float: right; position: relative; padding-top:2px;">
+                                            <textarea asp-for="@item.Value" class="form-control" rows="3" cols="30" style="resize:none;" readonly></textarea>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                        else
+                        {
+
+                            <div class="col-md-12" style="float: left; position: relative; padding-top:2px;">
+                                <div class="form-group">
+                                    <div class="col-md-12 col-sm-12 m-2">
+                                        <div class="col-md-4 col-sm-12" style="float: left; position: relative; padding-top:2px;">
+                                            <label> @item.Name </label>
+                                        </div>
+                                        <div class="col-md-8 col-sm-12" style="float: right; position: relative; padding-top:2px;">
+                                            <input type="text" readonly value="@item.Value" class="form-control">
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    }
+                    <div class="col-md-12">
+                        <h2>@ViewData["ApprovalSection"]</h2>
+                        <hr>
+                    </div>
+
+
+                    <div class="col-md-12" style="float: left; position: relative; padding-top:2px;">
+                        <div class="form-group">
+                            <div class="col-md-12 col-sm-12 m-2">
+                                <div class="col-md-4 col-sm-12" style="float: left; position: relative; padding-top:2px;">
+                                    <label> @ViewData["comments"] </label>
+                                </div>
+                                <div class="col-md-8 col-sm-12" style="float: right; position: relative; padding-top:2px;">
+                                    <textarea id="txtComments" asp-for="@Model.Comments" class="form-control" rows="5" cols="30" style="resize:none;"></textarea>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-2">
+            <div class="clearfix">
+                <div class="d-flex justify-content-center m-md-4">
+                    <span role="button" tabindex="0">
+                        <input type="submit" asp-for="@Model.Status" value="@ViewData["apprv"]" class="btn btn-primary" onclick="this.form.submitted=this.value;" />
+                    </span> &nbsp;&nbsp; <span role="button" tabindex="0">
+                        <input type="submit" asp-for="@Model.Status" value="@ViewData["reject"]" class="btn btn-primary" onclick="this.form.submitted=this.value;" />
+                    </span>
+                </div>
+
+            </div>
+        </div>
+        <input type="hidden" id="viewDataMessage" value="@ViewData["MRFAPPROVALCOMMVALIDMSG"]" />
+    </form>
+}
+<environment include="Development">
+    <script src="~/client-app/js/chunk-vendors.js"></script>
+    <script src="~/client-app/js/app.js"></script>
+</environment>
+<environment exclude="Development">
+    <script src="/clientapp/client/js/chunk-vendors.js" asp-append-version="true"></script>
+    <script src="/clientapp/client/js/app.js" asp-append-version="true"></script>
+</environment>
+<script>
+    // document.getElementById('aprvForm').addEventListener('submit', function (event) {
+        
+    //     event.preventDefault();
+
+    //     console.log(event);
+    //     alert('Form was stopped! Check the console for more info.');
+
+    //    // If you want to submit the form programmatically later, you can use:
+    //     this.submit();
+    // })
+    const textAreaElement = document.getElementById('txtComments');
+    function validate(event,value)
+    {
+          var message = @Html.Raw(Json.Serialize(ViewData["MRFAPPROVALCOMMVALIDMSG"]));
+          var reject=@Html.Raw(Json.Serialize(ViewData["reject"]));
+        if (value == reject) {
+            const textValue = textAreaElement.value;
+
+            if (textValue === "") {
+                alert(message );
+                event.preventDefault();   
+            } 
+        }
+    }
+    var longUrl = new URLSearchParams(window.location.search).get("longUrl");
+    window.history.replaceState({}, document.title, longUrl);
+    function Approve(em) {
+        alert("Hello");
+        var url = '/Register/Approve'
+        $.ajax({
+            url: url,
+            data: { email: em },
+            type: 'Post',
+            datatype: 'json',
+            success: function (r) {
+                alert("Approved");
+            },
+            error: function (e) {
+                alert(e);
+            },
+        });
+    }
+</script>
